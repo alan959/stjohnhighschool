@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="about-section container" style="padding: 120px 24px 60px;">
+
+    <div style="margin-bottom:40px; border-left:4px solid var(--gold); padding-left:20px;">
+        <p style="font-size:0.8rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600;">Join Us</p>
+        <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--navy); margin-top:6px;">Admissions</h1>
+    </div>
+
+    {% if admission.is_open %}
+    <div style="background:rgba(42,125,79,0.1); border-left:4px solid #2a7d4f; padding:14px 20px; border-radius:4px; margin-bottom:32px;">
+        <strong style="color:#2a7d4f;">✅ Admissions are currently open for 2026</strong>
+    </div>
+    {% endif %}
+
+    <div class="admission-grid">
+        <div class="admission-card">
+            <h3>Age Criteria</h3>
+            <table class="admission-table">
+                <tr><th>Class</th><th>Age (as of March 31)</th></tr>
+                <tr><td>Lower KG</td><td>4 – 5 years</td></tr>
+                <tr><td>Upper KG</td><td>5 – 6 years</td></tr>
+                <tr><td>Class 1</td><td>6 – 7 years</td></tr>
+            </table>
+        </div>
+
+        <div class="admission-card">
+            <h3>Admission Process</h3>
+            <ul class="admission-list">
+                <li><strong>KG to Primary:</strong> Interactive session with student and parents</li>
+                <li><strong>Class V–X:</strong> Aptitude test in English, Math & Science</li>
+            </ul>
+        </div>
+
+        <div class="admission-card">
+            <h3>Required Documents</h3>
+            <ul class="admission-list">
+                <li>📄 Birth Certificate (Municipal/Civil)</li>
+                <li>📋 Previous Year's Report Card (Grade 1+)</li>
+                <li>🪪 Aadhaar Card of Student</li>
+                <li>📁 Transfer Certificate (higher classes)</li>
+                <li>📷 Passport-size photos (student & parents)</li>
+            </ul>
+        </div>
+    </div>
+
+    {% if admission %}
+    <div style="margin-top:48px;">
+        <h2 style="font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:20px;">Additional Information</h2>
+        {% for para in admission.content.splitlines %}
+            {% if para %}<p style="margin-bottom:14px; color:var(--text); line-height:1.9;">{{ para }}</p>{% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

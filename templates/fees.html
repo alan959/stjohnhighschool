@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="container" style="padding: 120px 24px 60px;">
+
+    <div style="display:flex; align-items:center; gap:20px; margin-bottom:40px; padding-bottom:24px; border-bottom:2px solid var(--border);">
+        <img src="{% static 'images/school_logo.png' %}" style="height:70px;">
+        <div>
+            <p style="font-size:0.75rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600;">Academic Year 2025–2026</p>
+            <h1 style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--navy); margin-top:4px;">Fee Structure</h1>
+            <p style="font-size:0.85rem; color:var(--text-muted);">St. John High School, Woka Matikhola, Assam</p>
+        </div>
+    </div>
+
+    <!-- Payment Info Banner -->
+    <div style="background:var(--gold-pale); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:6px; padding:20px 24px; margin-bottom:40px;">
+        <h3 style="font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:12px;">📋 Payment Information</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; font-size:0.85rem; color:var(--text);">
+            <div>📅 Fees due before <strong>10th of every month</strong></div>
+            <div>⚠️ Late payment fine: <strong>₹50/month</strong></div>
+            <div>🏦 Bank Transfer accepted</div>
+            <div>💻 Online payment available</div>
+            <div>🏫 School counter payments</div>
+        </div>
+    </div>
+
+    {% if fees %}
+    <!-- Class-wise Fee Table -->
+    <h2 style="font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:20px;">Class-wise Fee Structure</h2>
+    <div style="overflow-x:auto; margin-bottom:48px;">
+        <table class="fee-table">
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Admission Fee</th>
+                    <th>Tuition Fee<br><small>(Monthly)</small></th>
+                    <th>Development Fee<br><small>(Yearly)</small></th>
+                    <th>Computer Fee<br><small>(Yearly)</small></th>
+                    <th>Exam Fee<br><small>(Per Term)</small></th>
+                    <th>Transport Fee<br><small>(Monthly)</small></th>
+                    <th>Total Yearly ₹</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fee in fees %}
+                <tr>
+                    <td><strong>{{ fee.get_class_name_display }}</strong></td>
+                    <td>₹{{ fee.admission_fee }}</td>
+                    <td>₹{{ fee.tuition_fee }}</td>
+                    <td>₹{{ fee.development_fee }}</td>
+                    <td>₹{{ fee.computer_fee }}</td>
+                    <td>₹{{ fee.exam_fee }}</td>
+                    <td>₹{{ fee.transport_fee }}</td>
+                    <td style="font-weight:700; color:var(--navy);">₹{{ fee.total_yearly }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Individual Class Detail Cards -->
+    <h2 style="font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:24px;">Detailed Fee Breakdown</h2>
+    <div class="fee-cards-grid">
+        {% for fee in fees %}
+        <div class="fee-card">
+            <div class="fee-card-header">
+                <h3>{{ fee.get_class_name_display }}</h3>
+                <span class="fee-year">{{ fee.academic_year }}</span>
+            </div>
+            <table class="fee-detail-table">
+                <tr><td>Admission Fee</td><td>₹{{ fee.admission_fee }}</td><td class="freq">One Time</td></tr>
+                <tr><td>Tuition Fee</td><td>₹{{ fee.tuition_fee }}</td><td class="freq">Monthly</td></tr>
+                <tr><td>Development Fee</td><td>₹{{ fee.development_fee }}</td><td class="freq">Yearly</td></tr>
+                <tr><td>Computer Fee</td><td>₹{{ fee.computer_fee }}</td><td class="freq">Yearly</td></tr>
+                <tr><td>Exam Fee</td><td>₹{{ fee.exam_fee }}</td><td class="freq">Per Term</td></tr>
+                {% if fee.transport_fee %}
+                <tr><td>Transport Fee</td><td>₹{{ fee.transport_fee }}</td><td class="freq">Monthly</td></tr>
+                {% endif %}
+                {% if fee.hostel_fee %}
+                <tr><td>Hostel Fee</td><td>₹{{ fee.hostel_fee }}</td><td class="freq">Monthly</td></tr>
+                {% endif %}
+            </table>
+            <div class="fee-totals">
+                <div><span>Monthly</span><strong>₹{{ fee.total_monthly }}</strong></div>
+                <div><span>Yearly Total</span><strong>₹{{ fee.total_yearly }}</strong></div>
+            </div>
+            {% if fee.scholarship_info %}
+            <div class="fee-scholarship">🎓 {{ fee.scholarship_info }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div style="text-align:center; padding:60px; color:var(--text-muted);">
+        <p style="font-size:1.1rem;">Fee structure not yet published. Please check back soon or contact the school.</p>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

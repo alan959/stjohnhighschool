@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="student-login-wrap">
+    <div class="student-login-left">
+        <div class="login-left-content">
+            <img src="{% static 'images/school_logo.png' %}" alt="Logo" style="height:70px; margin-bottom:24px;">
+            <h1>Student Portal</h1>
+            <p>Access your academic information, results, attendance and more.</p>
+            <ul class="login-features">
+                <li>📊 View Results & Grades</li>
+                <li>📅 Check Attendance</li>
+                <li>📚 Access Study Material</li>
+                <li>💰 View Fee Details</li>
+                <li>📢 School Notices</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="student-login-right">
+        <div class="login-form-card">
+            <div class="login-form-header">
+                <h2>Student Login</h2>
+                <p>Enter your credentials to access the portal</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="login-error">⚠️ {{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="login-form">
+                {% csrf_token %}
+                <div class="login-field">
+                    <label>Student ID / Username</label>
+                    <div class="login-input-wrap">
+                        <span>👤</span>
+                        <input type="text" name="username" placeholder="Enter your Student ID" required autofocus>
+                    </div>
+                </div>
+                <div class="login-field">
+                    <label>Password</label>
+                    <div class="login-input-wrap">
+                        <span>🔒</span>
+                        <input type="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Login to Portal →</button>
+            </form>
+            <div style="text-align:center; padding:12px 36px; border-top:1px solid var(--border);">
+    <p style="font-size:0.82rem; color:var(--text-muted);">New student?
+        <a href="{% url 'student_register' %}" style="color:var(--gold); font-weight:600;">Create Account →</a>
+    </p>
+</div>
+
+            <div class="login-help">
+                <p>Forgot your password? Contact the school office.</p>
+                <p>📞 9864388946</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

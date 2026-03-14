@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="about-section container" style="padding: 120px 24px 60px;">
+    {% if principal %}
+        <div style="margin-bottom:40px; border-left:4px solid var(--gold); padding-left:20px;">
+            <p style="font-size:0.8rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600;">From The Desk</p>
+            <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--navy); margin-top:6px;">Principal's Message</h1>
+        </div>
+        <div class="principal-inner" style="margin-bottom:40px;">
+            <div class="principal-photo">
+                {% if principal.photo %}
+                    <img src="{{ principal.photo.url }}" alt="{{ principal.name }}">
+                {% endif %}
+            </div>
+            <div class="principal-text">
+                <h3 style="font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:20px;">{{ principal.name }}</h3>
+                {% for para in principal.message.splitlines %}
+                    {% if para %}<p style="margin-bottom:16px; color:var(--text); line-height:1.9;">{{ para }}</p>{% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

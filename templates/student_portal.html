@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="portal-wrap container" style="padding: 100px 24px 60px;">
+
+    <!-- Portal Header -->
+    <div class="portal-header">
+        <div class="portal-welcome">
+            <div class="portal-avatar">
+                {% if profile.photo %}
+                    <img src="{{ profile.photo.url }}" alt="Photo">
+                {% else %}
+                    <span>{{ request.user.first_name|first }}{{ request.user.last_name|first }}</span>
+                {% endif %}
+            </div>
+            <div>
+                <p style="font-size:0.8rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600;">Welcome back</p>
+                <h1 style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--navy);">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </h1>
+                {% if profile %}
+                <p style="color:var(--text-muted); font-size:0.88rem;">
+                    Class {{ profile.student_class }} {{ profile.section }} &nbsp;|&nbsp;
+                    Roll No: {{ profile.roll_number }} &nbsp;|&nbsp;
+                    ID: {{ profile.student_id }}
+                </p>
+                {% endif %}
+            </div>
+        </div>
+        <a href="{% url 'student_logout' %}" class="portal-logout">Logout ↗</a>
+    </div>
+
+    {% if profile %}
+    <!-- Quick Stats -->
+    <div class="portal-stats">
+        <div class="portal-stat-card">
+            <span class="stat-icon">🎓</span>
+            <div>
+                <p class="stat-label">Class</p>
+                <p class="stat-value">{{ profile.student_class }} - {{ profile.section }}</p>
+            </div>
+        </div>
+        <div class="portal-stat-card">
+            <span class="stat-icon">🪪</span>
+            <div>
+                <p class="stat-label">Student ID</p>
+                <p class="stat-value">{{ profile.student_id }}</p>
+            </div>
+        </div>
+        <div class="portal-stat-card">
+            <span class="stat-icon">📋</span>
+            <div>
+                <p class="stat-label">Roll Number</p>
+                <p class="stat-value">{{ profile.roll_number }}</p>
+            </div>
+        </div>
+        <div class="portal-stat-card">
+            <span class="stat-icon">✅</span>
+            <div>
+                <p class="stat-label">Status</p>
+                <p class="stat-value" style="color:var(--success);">{{ profile.status }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portal Grid -->
+    <div class="portal-grid">
+
+        <!-- Personal Info -->
+        <div class="portal-card">
+            <div class="portal-card-header">
+                <h3>👤 Personal Information</h3>
+            </div>
+            <div class="portal-card-body">
+                <div class="info-row"><span>Full Name</span><strong>{{ request.user.get_full_name }}</strong></div>
+                <div class="info-row"><span>Date of Birth</span><strong>{{ profile.date_of_birth|date:"F j, Y"|default:"—" }}</strong></div>
+                <div class="info-row"><span>Gender</span><strong>{{ profile.gender|default:"—" }}</strong></div>
+                <div class="info-row"><span>Phone</span><strong>{{ profile.phone|default:"—" }}</strong></div>
+                <div class="info-row"><span>Address</span><strong>{{ profile.address|default:"—" }}</strong></div>
+                <div class="info-row"><span>Admitted</span><strong>{{ profile.admitted_date|date:"F j, Y"|default:"—" }}</strong></div>
+            </div>
+        </div>
+
+        <!-- Parent Info -->
+        <div class="portal-card">
+            <div class="portal-card-header">
+                <h3>👨‍👩‍👧 Parent / Guardian</h3>
+            </div>
+            <div class="portal-card-body">
+                <div class="info-row"><span>Father's Name</span><strong>{{ profile.father_name|default:"—" }}</strong></div>
+                <div class="info-row"><span>Mother's Name</span><strong>{{ profile.mother_name|default:"—" }}</strong></div>
+                <div class="info-row"><span>Parent Phone</span><strong>{{ profile.parent_phone|default:"—" }}</strong></div>
+            </div>
+        </div>
+
+        <!-- Academic Info -->
+        <div class="portal-card">
+            <div class="portal-card-header">
+                <h3>📚 Academic Details</h3>
+            </div>
+            <div class="portal-card-body">
+                <div class="info-row"><span>Class</span><strong>{{ profile.student_class }}</strong></div>
+                <div class="info-row"><span>Section</span><strong>{{ profile.section|default:"—" }}</strong></div>
+                <div class="info-row"><span>Roll Number</span><strong>{{ profile.roll_number|default:"—" }}</strong></div>
+                <div class="info-row"><span>Student ID</span><strong>{{ profile.student_id }}</strong></div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="portal-card">
+            <div class="portal-card-header">
+                <h3>🔗 Quick Links</h3>
+            </div>
+            <div class="portal-card-body" style="padding:0;">
+                <a href="{% url 'fees' %}" class="portal-link">💰 Fee Structure</a>
+                <a href="{% url 'faq' %}" class="portal-link">❓ FAQs</a>
+                <a href="{% url 'faculty' %}" class="portal-link">👨‍🏫 Faculty</a>
+                <a href="{% url 'gallery' %}" class="portal-link">📷 Gallery</a>
+                <a href="{% url 'about' %}" class="portal-link">🏫 About School</a>
+            </div>
+        </div>
+
+    </div>
+
+    {% else %}
+    <div style="text-align:center; padding:60px; background:var(--white); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:3rem; margin-bottom:16px;">⚠️</div>
+        <h3 style="color:var(--navy); font-family:'Playfair Display',serif;">Profile Not Set Up</h3>
+        <p style="color:var(--text-muted); margin-top:8px;">Your student profile has not been configured yet.<br>Please contact the school office.</p>
+        <p style="margin-top:16px; font-weight:600; color:var(--gold);">📞 9864388946</p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

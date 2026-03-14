@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="about-section container">
+  <h1>{{ about.title }}</h1>
+  <div class="about-content">
+    {% for para in about.content.splitlines %}
+      {% if para %}<p>{{ para }}</p>{% endif %}
+    {% endfor %}
+  </div>
+  {% if about.vision %}
+  <h2>Vision</h2>
+  <p>{{ about.vision }}</p>
+  {% endif %}
+  {% if about.mission %}
+  <h2>Mission</h2>
+  <p>{{ about.mission }}</p>
+  {% endif %}
+</section>
+{% endblock %}

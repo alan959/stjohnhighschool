@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Slider -->
+<section class="hero-slider">
+
+    <div class="slide active">
+        <img src="{% static 'images/image1.jpg' %}" alt="School">
+        <div class="slide-text">
+            <h1>CONNECT</h1>
+            <p>with nature and students from around the world</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="{% static 'images/image2.jpg' %}" alt="School">
+        <div class="slide-text">
+            <h1>DISCOVER</h1>
+            <p>learning beyond the classroom</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="{% static 'images/image3.jpg' %}" alt="School">
+        <div class="slide-text">
+            <h1>INSPIRE</h1>
+            <p>future leaders of tomorrow</p>
+        </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="slider-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+
+    <!-- Arrows -->
+    <button class="slider-arrow prev" onclick="changeSlide(-1)">&#8249;</button>
+    <button class="slider-arrow next" onclick="changeSlide(1)">&#8250;</button>
+
+</section>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+    <div class="announcement-text">
+        📢 Admissions Open 2026 &nbsp;|&nbsp;
+        🎓 Annual Function March 25 &nbsp;|&nbsp;
+        🏆 Congratulations to Top Students &nbsp;|&nbsp;
+        📞 Contact: 9864388946 &nbsp;|&nbsp;
+        🌟 Excellence in Education Since Establishment
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="features container">
+
+    <article>
+        <div class="feature-icon">🎓</div>
+        <h3>Academic Excellence</h3>
+        <p>Rigorous curriculum supported by caring and experienced teachers dedicated to student success.</p>
+    </article>
+
+    <article>
+        <div class="feature-icon">⚽</div>
+        <h3>Holistic Development</h3>
+        <p>Sports, arts and clubs designed to develop leadership, teamwork and confidence.</p>
+    </article>
+
+    <article>
+        <div class="feature-icon">🤝</div>
+        <h3>Community &amp; Values</h3>
+        <p>Building respect, responsibility and resilience in every student every day.</p>
+    </article>
+
+</section>
+
+<!-- Principal Message Section -->
+{% if principal %}
+<section class="principal-section">
+    <div class="container principal-inner">
+        <div class="principal-photo">
+            {% if principal.photo %}
+                <img src="{{ principal.photo.url }}" alt="{{ principal.name }}">
+            {% else %}
+                <div class="principal-placeholder">👤</div>
+            {% endif %}
+        </div>
+        <div class="principal-text">
+            <p class="section-label">A Message From</p>
+            <h2>Our Principal</h2>
+            <h3 class="principal-name">{{ principal.name }}</h3>
+            <p class="principal-preview">
+                {{ principal.message|truncatewords:60 }}
+            </p>
+            <a href="{% url 'principal' %}" class="btn-readmore">Read Full Message</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Quick Info Section -->
+<section class="quick-info-section container">
+    <div class="quick-info-grid">
+
+        <div class="quick-info-card">
+            <span class="quick-info-icon">⏰</span>
+            <h4>School Timings</h4>
+            <p>Monday – Saturday</p>
+            <strong>8:00 AM – 2:00 PM</strong>
+        </div>
+
+        <div class="quick-info-card">
+            <span class="quick-info-icon">📞</span>
+            <h4>Contact Us</h4>
+            <p>Office Phone</p>
+            <strong>9864388946</strong>
+        </div>
+
+        <div class="quick-info-card">
+            <span class="quick-info-icon">📍</span>
+            <h4>Location</h4>
+            <p>Woka Matikhola</p>
+            <strong>Assam, India</strong>
+        </div>
+
+        <div class="quick-info-card highlight">
+            <span class="quick-info-icon">📝</span>
+            <h4>Admissions Open</h4>
+            <p>Academic Year 2026</p>
+            <a href="{% url 'admission_form' %}" class="btn-readmore" style="margin-top:10px; display:inline-block;">Apply Now</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

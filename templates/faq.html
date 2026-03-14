@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="container" style="padding: 120px 24px 60px;">
+
+    <!-- Header -->
+    <div style="margin-bottom:48px; border-left:4px solid var(--gold); padding-left:20px;">
+        <p style="font-size:0.8rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600;">Help Center</p>
+        <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--navy); margin-top:6px;">Frequently Asked Questions</h1>
+        <p style="color:var(--text-muted); margin-top:8px;">Find answers to common questions about St. John High School</p>
+    </div>
+
+    <!-- Smart Search Box -->
+    <div class="faq-search-wrap">
+        <div class="faq-search-box">
+            <span class="faq-search-icon">🔍</span>
+            <input type="text" id="faq-search-input" placeholder="Type your question here... e.g. What are the school timings?">
+            <button onclick="searchFAQ()" id="faq-ask-btn">Ask</button>
+        </div>
+        <div class="faq-answer-box" id="faq-answer-box" style="display:none;">
+            <div class="faq-answer-inner">
+                <span class="faq-answer-label">💡 Answer</span>
+                <p id="faq-answer-text"></p>
+                <button onclick="document.getElementById('faq-answer-box').style.display='none'" class="faq-close-answer">✕ Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ by Category -->
+    <div class="faq-layout">
+        {% for category, faqs in categories.items %}
+        <div class="faq-category-section">
+            <div class="faq-category-header">
+                <h2>
+                    {% if category == 'General' %}🏫
+                    {% elif category == 'Admissions' %}📝
+                    {% elif category == 'Fees' %}💰
+                    {% elif category == 'Transport' %}🚌
+                    {% elif category == 'Facilities' %}🏗️
+                    {% elif category == 'Contact' %}📞
+                    {% elif category == 'Academic' %}📚
+                    {% else %}❓{% endif %}
+                    {{ category }}
+                </h2>
+                <span class="faq-cat-count">{{ faqs|length }} Q&A</span>
+            </div>
+
+            <div class="faq-list">
+                {% for faq in faqs %}
+                <div class="faq-item" id="faq-{{ faq.id }}">
+                    <button class="faq-question" onclick="toggleFAQ({{ faq.id }})">
+                        <span>{{ faq.question }}</span>
+                        <span class="faq-arrow" id="arrow-{{ faq.id }}">▼</span>
+                    </button>
+                    <div class="faq-answer" id="answer-{{ faq.id }}" style="display:none;">
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Still have questions -->
+    <div class="faq-contact-banner">
+        <div>
+            <h3>Still have questions?</h3>
+            <p>Can't find the answer you're looking for? Contact our office directly.</p>
+        </div>
+        <div class="faq-contact-actions">
+            <a href="tel:9864388946" class="btn-readmore">📞 Call Us</a>
+            <a href="{% url 'admission_form' %}" class="btn-readmore" style="background:var(--navy); color:var(--white);">Apply Now</a>
+        </div>
+    </div>
+
+</section>
+
+<script>
+// FAQ data from Django
+const faqData = {{ faq_json|safe }};
+
+// Toggle accordion
+function toggleFAQ(id) {
+    const answer = document.getElementById('answer-' + id);
+    const arrow  = document.getElementById('arrow-' + id);
+    const isOpen = answer.style.display === 'block';
+
+    // Close all
+    document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+    document.querySelectorAll('.faq-arrow').forEach(a => {
+        a.style.transform = 'rotate(0deg)';
+        a.parentElement.parentElement.classList.remove('open');
+    });
+
+    if (!isOpen) {
+        answer.style.display = 'block';
+        arrow.style.transform = 'rotate(180deg)';
+        document.getElementById('faq-' + id).classList.add('open');
+    }
+}
+
+// Smart search
+function searchFAQ() {
+    const query  = document.getElementById('faq-search-input').value.toLowerCase().trim();
+    const box    = document.getElementById('faq-answer-box');
+    const text   = document.getElementById('faq-answer-text');
+
+    if (!query) return;
+
+    // Find best match
+    let bestMatch = null;
+    let bestScore = 0;
+
+    faqData.forEach(item => {
+        const q = item.q.toLowerCase();
+        const a = item.a.toLowerCase();
+        let score = 0;
+
+        // Word matching
+        query.split(' ').forEach(word => {
+            if (word.length > 2) {
+                if (q.includes(word)) score += 3;
+                if (a.includes(word)) score += 1;
+            }
+        });
+
+        // Keyword shortcuts
+        const keywords = {
+            'timing': 0, 'time': 0, 'hour': 0, 'schedule': 0,
+            'admission': 1, 'apply': 1, 'enroll': 1,
+            'document': 2, 'certificate': 2, 'required': 2,
+            'bus': 3, 'transport': 3, 'vehicle': 3,
+            'facility': 4, 'lab': 4, 'library': 4,
+            'contact': 5, 'phone': 5, 'call': 5,
+            'fee': 6, 'pay': 6, 'cost': 6, 'money': 6,
+        };
+        Object.keys(keywords).forEach(kw => {
+            if (query.includes(kw)) score += 5;
+        });
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestMatch = item;
+        }
+    });
+
+    if (bestMatch && bestScore > 0) {
+        text.textContent = bestMatch.a;
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+        text.textContent = "Sorry, I couldn't find an answer to your question. Please contact the school office at 9864388946.";
+        box.style.display = 'block';
+    }
+}
+
+// Search on Enter key
+document.getElementById('faq-search-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') searchFAQ();
+});
+
+// Live search highlight
+document.getElementById('faq-search-input').addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    document.querySelectorAll('.faq-item').forEach(item => {
+        const q = item.querySelector('.faq-question span').textContent.toLowerCase();
+        item.style.display = q.includes(query) || !query ? 'block' : 'none';
+    });
+});
+</script>
+
+{% endblock %}

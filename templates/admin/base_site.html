@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}">
+    St. John High School
+    <span style="display:block;font-size:0.6rem;font-weight:300;letter-spacing:0.15em;color:rgba(255,255,255,0.5);font-family:'DM Sans',sans-serif;text-transform:uppercase;margin-top:2px;">
+      Administration Portal
+    </span>
+  </a>
+</h1>
+{% endblock %}
+
+{% block nav_global %}{% endblock %}

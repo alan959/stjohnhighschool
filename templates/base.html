@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. John High School</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header" id="header">
+
+        <div class="logo-area">
+            <img src="{% static 'images/school_logo.png' %}" alt="School Logo">
+            <div class="school-name">
+                <span>St. John High School</span>
+                <span>Woka Matikhola, Assam</span>
+            </div>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+        <nav class="navbar" id="navbar">
+            <ul>
+
+                <li><a href="{% url 'index' %}">Home</a></li>
+
+                <li class="dropdown">
+                    <a href="#">About</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'about' %}">About Our School</a></li>
+                        <li><a href="{% url 'principal' %}">Principal</a></li>
+                        <li><a href="#">Campus</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Academics</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Curriculum</a></li>
+                        <li><a href="#">Programs</a></li>
+                        <li><a href="{% url 'faculty' %}">Faculty</a></li>
+                        <li><a href="#">Library</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Admissions</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'admission_form' %}">Apply Now</a></li>
+                        <li><a href="{% url 'fees' %}">Fees</a></li>
+                        <li><a href="{% url 'faq' %}">FAQs</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="{% url 'gallery' %}">Gallery</a></li>
+
+                <li><a href="#">Activities</a></li>
+
+                <li class="dropdown">
+                    <a href="#">Contact</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Contact Info</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Students</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Student Information</a></li>
+                        <li><a href="#">Rules &amp; Regulations</a></li>
+                        <li><a href="#">Attendance</a></li>
+                        <li><a href="#">Results</a></li>
+                    </ul>
+                </li>
+
+                {% if request.user.is_authenticated and not request.user.is_staff %}
+                <li class="dropdown">
+                    <a href="{% url 'student_portal' %}" class="nav-student-btn">
+                        👤 {{ request.user.first_name|default:request.user.username }}
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'student_portal' %}">My Portal</a></li>
+                        <li><a href="{% url 'student_logout' %}">Logout</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li><a href="{% url 'student_login' %}" class="nav-login-btn">🔐 Login</a></li>
+                {% endif %}
+
+                <li><a href="/admin" class="nav-admin-btn">Admin</a></li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+        <div class="footer-top container">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">History of the School</a></li>
+                    <li><a href="{% url 'principal' %}">Principals</a></li>
+                    <li><a href="#">Milestones</a></li>
+                    <li><a href="#">Campus</a></li>
+                    <li><a href="{% url 'admission_form' %}">Admission Process</a></li>
+                    <li><a href="#">School Diary</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li><a href="#">Management</a></li>
+                    <li><a href="#">Primary School</a></li>
+                    <li><a href="#">Middle School</a></li>
+                    <li><a href="#">Secondary School</a></li>
+                    <li><a href="#">Sr. Secondary School</a></li>
+                    <li><a href="#">Office Staff</a></li>
+                    <li><a href="#">Support Staff</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sports &amp; Games</h4>
+                <ul>
+                    <li><a href="#">Affiliation to SAI</a></li>
+                    <li><a href="#">Affiliation to GSA</a></li>
+                    <li><a href="#">Infrastructure</a></li>
+                    <li><a href="#">Achievers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                    <li>📍 Woka Matikhola, Assam</li>
+                    <li>📞 9864388946</li>
+                    <li>✉️ info@stjohnhighschool.in</li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#" title="Facebook">&#xf09a;</a>
+                    <a href="#" title="Instagram">&#xf16d;</a>
+                    <a href="#" title="YouTube">&#xf167;</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2026 St. John High School, Woka Matikhola — All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>

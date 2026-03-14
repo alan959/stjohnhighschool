@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="container" style="padding: 120px 24px 60px;">
+
+    <!-- Page Header -->
+    <div style="margin-bottom:40px; border-left:4px solid var(--gold); padding-left:20px;">
+        <p style="font-size:0.8rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; font-weight:600;">Memories</p>
+        <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--navy); margin-top:6px;">Photo Gallery</h1>
+        <p style="color:var(--text-muted); margin-top:8px;">Capturing moments from St. John High School</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="gallery-filters">
+        {% for code, label in categories %}
+        <a href="?category={{ code }}"
+           class="gallery-filter-btn {% if active_category == code %}active{% endif %}">
+            {{ label }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Gallery Grid -->
+    {% if items %}
+    <div class="gallery-grid" id="gallery-grid">
+        {% for item in items %}
+        <div class="gallery-item {{ item.category }}" data-category="{{ item.category }}">
+
+            {% if item.image %}
+            <!-- Image Item -->
+            <div class="gallery-img-wrap" onclick="openLightbox('{{ item.image.url }}', '{{ item.title }}', '{{ item.description }}')">
+                <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                <div class="gallery-overlay">
+                    <div class="gallery-overlay-content">
+                        {% if item.is_featured %}
+                            <span class="gallery-featured">⭐ Featured</span>
+                        {% endif %}
+                        <h3>{{ item.title }}</h3>
+                        {% if item.date %}
+                            <p>{{ item.date|date:"F j, Y" }}</p>
+                        {% endif %}
+                        <span class="gallery-zoom">🔍 View</span>
+                    </div>
+                </div>
+            </div>
+
+            {% elif item.video_url %}
+            <!-- Video Item -->
+            <div class="gallery-video-wrap">
+                <iframe src="{{ item.video_url }}"
+                        title="{{ item.title }}"
+                        frameborder="0"
+                        allowfullscreen
+                        loading="lazy"></iframe>
+                <div class="gallery-video-label">
+                    <h3>{{ item.title }}</h3>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div style="text-align:center; padding:80px; color:var(--text-muted);">
+        <div style="font-size:3rem; margin-bottom:16px;">📷</div>
+        <p style="font-size:1.1rem;">No items in this category yet.</p>
+        <a href="?category=all" style="color:var(--gold); font-weight:600;">View all</a>
+    </div>
+    {% endif %}
+
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption">
+            <h3 id="lightbox-title"></h3>
+            <p id="lightbox-desc"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function openLightbox(url, title, desc) {
+    document.getElementById('lightbox-img').src = url;
+    document.getElementById('lightbox-title').textContent = title;
+    document.getElementById('lightbox-desc').textContent = desc;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+{% endblock %}

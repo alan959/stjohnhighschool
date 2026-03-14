@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="student-login-wrap">
+
+    <!-- Left Panel -->
+    <div class="student-login-left">
+        <div class="login-left-content">
+            <img src="{% static 'images/school_logo.png' %}" alt="Logo" style="height:70px; margin-bottom:24px;">
+            <h1>Create Account</h1>
+            <p>Register to access your student portal and school resources.</p>
+            <ul class="login-features">
+                <li>✅ Secure email verification</li>
+                <li>📊 Access results & grades</li>
+                <li>📅 Check attendance</li>
+                <li>💰 View fee details</li>
+                <li>📢 Get school notices</li>
+            </ul>
+            <div style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1);">
+                <p style="color:rgba(255,255,255,0.5); font-size:0.82rem;">Already have an account?</p>
+                <a href="{% url 'student_login' %}" style="color:var(--gold-light); font-weight:600; font-size:0.88rem;">← Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="student-login-right">
+        <div class="login-form-card">
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="login-error" style="{% if 'Welcome' in message.message %}background:rgba(42,125,79,0.1); border-left-color:#2a7d4f; color:#2a7d4f;{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if step == 1 %}
+            <!-- STEP 1 — Registration Form -->
+            <div class="login-form-header">
+                <div class="register-steps">
+                    <span class="step active">1</span>
+                    <span class="step-line"></span>
+                    <span class="step">2</span>
+                </div>
+                <h2>Student Registration</h2>
+                <p>Fill in your details to create an account</p>
+            </div>
+
+            <form method="POST" class="login-form">
+                {% csrf_token %}
+                <input type="hidden" name="step" value="1">
+
+                <div class="form-row-2">
+                    <div class="login-field">
+                        <label>First Name *</label>
+                        <div class="login-input-wrap">
+                            <span>👤</span>
+                            <input type="text" name="first_name" placeholder="First name" required
+                                value="{{ form_data.first_name|default:'' }}">
+                        </div>
+                    </div>
+                    <div class="login-field">
+                        <label>Last Name *</label>
+                        <div class="login-input-wrap">
+                            <span>👤</span>
+                            <input type="text" name="last_name" placeholder="Last name" required
+                                value="{{ form_data.last_name|default:'' }}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label>Student ID / Username *</label>
+                    <div class="login-input-wrap">
+                        <span>🪪</span>
+                        <input type="text" name="username" placeholder="e.g. STU2026001" required
+                            value="{{ form_data.username|default:'' }}">
+                    </div>
+                    <small style="color:var(--text-muted); font-size:0.72rem; margin-top:4px; display:block;">
+                        Use your student ID provided by the school
+                    </small>
+                </div>
+
+                <div class="login-field">
+                    <label>Email Address *</label>
+                    <div class="login-input-wrap">
+                        <span>✉️</span>
+                        <input type="email" name="email" placeholder="your@email.com" required
+                            value="{{ form_data.email|default:'' }}">
+                    </div>
+                    <small style="color:var(--text-muted); font-size:0.72rem; margin-top:4px; display:block;">
+                        OTP will be sent to this email
+                    </small>
+                </div>
+
+                <div class="login-field">
+                    <label>Password *</label>
+                    <div class="login-input-wrap">
+                        <span>🔒</span>
+                        <input type="password" name="password1" placeholder="Min 6 characters" required>
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label>Confirm Password *</label>
+                    <div class="login-input-wrap">
+                        <span>🔒</span>
+                        <input type="password" name="password2" placeholder="Repeat password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">Send OTP →</button>
+            </form>
+
+            {% elif step == 2 %}
+            <!-- STEP 2 — OTP Verification -->
+            <div class="login-form-header">
+                <div class="register-steps">
+                    <span class="step done">✓</span>
+                    <span class="step-line active"></span>
+                    <span class="step active">2</span>
+                </div>
+                <h2>Verify Your Email</h2>
+                <p>Enter the 6-digit OTP sent to <strong>{{ email }}</strong></p>
+            </div>
+
+            <form method="POST" class="login-form">
+                {% csrf_token %}
+                <input type="hidden" name="step" value="2">
+                <input type="hidden" name="email" value="{{ email }}">
+
+                <div class="login-field">
+                    <label>Enter OTP *</label>
+                    <div class="otp-input-wrap">
+                        <input type="text" name="otp" placeholder="Enter 6-digit OTP"
+                            maxlength="6" required autofocus
+                            style="text-align:center; font-size:1.8rem; letter-spacing:0.3em; font-weight:700;">
+                    </div>
+                    <small style="color:var(--text-muted); font-size:0.72rem; margin-top:6px; display:block; text-align:center;">
+                        ⏱️ OTP valid for 10 minutes
+                    </small>
+                </div>
+
+                <!-- OTP Timer -->
+                <div style="text-align:center; margin-bottom:8px;">
+                    <span style="font-size:0.82rem; color:var(--text-muted);">Time remaining: </span>
+                    <span id="otp-timer" style="font-weight:700; color:var(--gold);">10:00</span>
+                </div>
+
+                <button type="submit" class="login-btn">Verify & Create Account ✓</button>
+            </form>
+
+            <!-- Resend OTP -->
+            <div style="text-align:center; padding:16px 36px; border-top:1px solid var(--border);">
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Didn't receive the OTP?</p>
+                <form method="POST" action="{% url 'resend_otp' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="email" value="{{ email }}">
+                    <button type="submit" style="background:none; border:none; color:var(--gold); font-weight:600; font-size:0.85rem; cursor:pointer; text-decoration:underline;">
+                        Resend OTP
+                    </button>
+                </form>
+                <span style="color:var(--text-muted); font-size:0.8rem;"> or </span>
+                <a href="{% url 'student_register' %}" style="color:var(--text-muted); font-size:0.8rem;">Start over</a>
+            </div>
+
+            <script>
+            // OTP countdown timer
+            let seconds = 600;
+            const timerEl = document.getElementById('otp-timer');
+            const interval = setInterval(() => {
+                seconds--;
+                const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const s = (seconds % 60).toString().padStart(2, '0');
+                timerEl.textContent = `${m}:${s}`;
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    timerEl.textContent = 'Expired';
+                    timerEl.style.color = 'var(--danger)';
+                }
+            }, 1000);
+            </script>
+            {% endif %}
+
+            <div class="login-help">
+                <p>Need help? Contact the school office.</p>
+                <p>📞 9864388946</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
