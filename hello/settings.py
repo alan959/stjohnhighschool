@@ -103,7 +103,7 @@ LOGOUT_REDIRECT_URL = '/student/login/'
 # Development: OTP prints in terminal
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-# Production: uncomment and fill these
+# # Production: uncomment and fill these
 # EMAIL_BACKEND       = 'django.core.mail.backends.smtp.EmailBackend'
 # EMAIL_HOST          = 'smtp.gmail.com'
 # EMAIL_PORT          = 587
@@ -124,7 +124,10 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 
 # ── MEDIA FILES ──────────────────────────────────────────────────
 MEDIA_URL  = '/media/'
-MEDIA_ROOT = BASE_DIR / 'staticfiles'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # ── DEFAULT PRIMARY KEY ──────────────────────────────────────────
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
